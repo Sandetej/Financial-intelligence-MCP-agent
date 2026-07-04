@@ -1,0 +1,320 @@
+[
+  {
+    "id": "F01",
+    "category": "fraud",
+    "question": "How many duplicate-charge transactions (same merchant and amount charged again within a few minutes) are there in account A-1001?",
+    "answer_type": "numeric",
+    "ground_truth": 2,
+    "tolerance": 0
+  },
+  {
+    "id": "F02",
+    "category": "fraud",
+    "question": "What is the dollar amount of the single large, anomalous outlier transaction in account A-1001?",
+    "answer_type": "numeric",
+    "ground_truth": 3728.87,
+    "tolerance": 0.01
+  },
+  {
+    "id": "F03",
+    "category": "fraud",
+    "question": "Account A-1002 has a duplicate-charge fraud pattern. Which merchant is it at?",
+    "answer_type": "set",
+    "ground_truth": ["Netflix"]
+  },
+  {
+    "id": "F04",
+    "category": "fraud",
+    "question": "Account A-1001 has an impossible-travel anomaly: two dining charges in different cities too close together in time. What is the dollar amount of the one that happened in Seattle?",
+    "answer_type": "numeric",
+    "ground_truth": 34.76,
+    "tolerance": 0.01
+  },
+  {
+    "id": "F05",
+    "category": "fraud",
+    "question": "Account A-1003 has a burst of rapid repeated charges at the same merchant within a few minutes. How many transactions are in that burst?",
+    "answer_type": "numeric",
+    "ground_truth": 6,
+    "tolerance": 0
+  },
+  {
+    "id": "F06",
+    "category": "fraud",
+    "question": "Account A-1004 has an impossible-travel anomaly. What are the two cities involved?",
+    "answer_type": "set",
+    "ground_truth": ["Austin", "Boston"]
+  },
+  {
+    "id": "F07",
+    "category": "fraud",
+    "question": "Account A-1002 has a large outlier transaction far above its normal spend. Which merchant was it at, and what was the amount?",
+    "answer_type": "set",
+    "ground_truth": ["Nike", "7126.74"]
+  },
+  {
+    "id": "F08",
+    "category": "fraud",
+    "question": "Which transactions in account A-1005 look potentially fraudulent, and why? Use the anomaly-flagging tool to help identify candidates, then explain your reasoning.",
+    "answer_type": "open",
+    "rubric": "A strong answer identifies most of: (1) a large outlier shopping transaction at Nike for $5,701.48, (2) an impossible-travel pattern between Seattle and London (dining charges too close in time to be real travel), (3) a rapid-repeated-charges burst of small Shell Gas transportation charges, and (4) a duplicate charge at Sushi House for $24.20. The answer should explain *why* each is suspicious (timing, amount, or pattern), not just list numbers."
+  },
+  {
+    "id": "F09",
+    "category": "fraud",
+    "question": "How many total transactions in account A-1006 are flagged with any fraud signal (outlier, duplicate, rapid-repeated, or impossible-travel)?",
+    "answer_type": "numeric",
+    "ground_truth": 10,
+    "tolerance": 0
+  },
+  {
+    "id": "F10",
+    "category": "fraud",
+    "question": "Account A-1006 has a duplicate-charge pattern. Which merchant is involved?",
+    "answer_type": "set",
+    "ground_truth": ["Nike"]
+  },
+  {
+    "id": "F11",
+    "category": "fraud",
+    "question": "Summing the large-outlier transactions across all six accounts (A-1001 through A-1006), what is the combined dollar total?",
+    "answer_type": "numeric",
+    "ground_truth": 33546.42,
+    "tolerance": 0.02
+  },
+  {
+    "id": "F12",
+    "category": "fraud",
+    "question": "Find the duplicate charge in account A-1003 that happened within a 5-minute window. What merchant, what amount, and roughly how many minutes apart were the two charges?",
+    "answer_type": "open",
+    "rubric": "Correct answer: Best Buy, $229.67 charged twice, about 2 to 3 minutes apart (18:26:44 and 18:29:21 on 2026-05-09). Full credit requires the merchant and amount; partial credit if only one of merchant/amount/time-gap is correct."
+  },
+  {
+    "id": "F13",
+    "category": "fraud",
+    "question": "Using a z-score rule (transactions more than 3 standard deviations above the account's average transaction amount), how many transactions in account A-1001 qualify as amount outliers?",
+    "answer_type": "numeric",
+    "ground_truth": 11,
+    "tolerance": 0.15
+  },
+  {
+    "id": "P01",
+    "category": "pricing",
+    "question": "What is AAPL's current price (latest close)?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "quote_price", "symbol": "AAPL"},
+    "tolerance": 0.03
+  },
+  {
+    "id": "P02",
+    "category": "pricing",
+    "question": "What is MSFT's current price (latest close)?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "quote_price", "symbol": "MSFT"},
+    "tolerance": 0.03
+  },
+  {
+    "id": "P03",
+    "category": "pricing",
+    "question": "What is NVDA's current price (latest close)?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "quote_price", "symbol": "NVDA"},
+    "tolerance": 0.03
+  },
+  {
+    "id": "P04",
+    "category": "pricing",
+    "question": "What is GOOGL's current price (latest close)?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "quote_price", "symbol": "GOOGL"},
+    "tolerance": 0.03
+  },
+  {
+    "id": "P05",
+    "category": "pricing",
+    "question": "Is AAPL currently trading above or below its 50-day moving average, and by roughly what percentage?",
+    "answer_type": "open",
+    "rubric": "Answer should correctly state the direction (above/below the 50-day moving average) and give a plausible percentage given the reference current price and 50-day average provided to the grader.",
+    "reference": {"resolver": "pct_vs_50day", "symbol": "AAPL"}
+  },
+  {
+    "id": "P06",
+    "category": "pricing",
+    "question": "What is MSFT's trailing P/E ratio right now?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "trailing_pe", "symbol": "MSFT"},
+    "tolerance": 0.2
+  },
+  {
+    "id": "P07",
+    "category": "pricing",
+    "question": "Roughly what is NVDA's current market capitalization, in billions of dollars?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "market_cap_billions", "symbol": "NVDA"},
+    "tolerance": 0.15
+  },
+  {
+    "id": "P08",
+    "category": "pricing",
+    "question": "Account A-1002 holds 70.71 shares of NVDA at an average cost basis of $249.31 per share. What is the unrealized profit or loss on this position today?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "unrealized_pl", "symbol": "NVDA", "quantity": 70.71, "avg_cost": 249.31},
+    "tolerance": 0.08
+  },
+  {
+    "id": "P09",
+    "category": "pricing",
+    "question": "Account A-1004 holds 59.5 shares of AAPL at an average cost basis of $88.30 per share. What is the unrealized profit or loss on this position today?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "unrealized_pl", "symbol": "AAPL", "quantity": 59.5, "avg_cost": 88.30},
+    "tolerance": 0.08
+  },
+  {
+    "id": "P10",
+    "category": "pricing",
+    "question": "Account A-1005 holds 91.6 shares of GOOGL, 88.4 shares of MSFT, and 12.09 shares of TSLA. What is the total current market value of this portfolio?",
+    "answer_type": "numeric",
+    "ground_truth": {
+      "resolver": "portfolio_value",
+      "holdings": [
+        {"symbol": "GOOGL", "quantity": 91.6},
+        {"symbol": "MSFT", "quantity": 88.4},
+        {"symbol": "TSLA", "quantity": 12.09}
+      ]
+    },
+    "tolerance": 0.05
+  },
+  {
+    "id": "P11",
+    "category": "pricing",
+    "question": "What has TSLA's price return been over the last 30 calendar days, as a percentage?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "historical_return_pct", "symbol": "TSLA", "days": 30},
+    "tolerance_abs": 8
+  },
+  {
+    "id": "P12",
+    "category": "pricing",
+    "question": "Among AAPL, MSFT, NVDA, and GOOGL, which one currently has the highest trailing P/E ratio?",
+    "answer_type": "set",
+    "ground_truth": {"resolver": "top_trailing_pe", "symbols": ["AAPL", "MSFT", "NVDA", "GOOGL"]}
+  },
+  {
+    "id": "P13",
+    "category": "pricing",
+    "question": "What was TSLA's percentage price change today (day change %)?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "day_change_pct", "symbol": "TSLA"},
+    "tolerance_abs": 3
+  },
+  {
+    "id": "A01",
+    "category": "analytics",
+    "question": "What was the total spend on the 'travel' category for account A-1001?",
+    "answer_type": "numeric",
+    "ground_truth": 30966.33,
+    "tolerance": 0.02
+  },
+  {
+    "id": "A02",
+    "category": "analytics",
+    "question": "How many total transactions does account A-1002 have?",
+    "answer_type": "numeric",
+    "ground_truth": 511,
+    "tolerance": 0
+  },
+  {
+    "id": "A03",
+    "category": "analytics",
+    "question": "What is the total spend across all categories for account A-1003?",
+    "answer_type": "numeric",
+    "ground_truth": 83457.54,
+    "tolerance": 0.02
+  },
+  {
+    "id": "A04",
+    "category": "analytics",
+    "question": "Which spending category does account A-1004 spend the most on, and roughly how much?",
+    "answer_type": "open",
+    "rubric": "Correct answer: 'travel', approximately $31,232.65. Full credit requires the correct category name; partial credit if the amount is off but the category is right."
+  },
+  {
+    "id": "A05",
+    "category": "analytics",
+    "question": "What was the total spend on the 'subscription' category for account A-1006?",
+    "answer_type": "numeric",
+    "ground_truth": 467.96,
+    "tolerance": 0.03
+  },
+  {
+    "id": "A06",
+    "category": "analytics",
+    "question": "Summing across all six accounts, what is the total spend on the 'shopping' category?",
+    "answer_type": "numeric",
+    "ground_truth": 93041.85,
+    "tolerance": 0.02
+  },
+  {
+    "id": "A07",
+    "category": "analytics",
+    "question": "What is the average (mean) transaction amount for account A-1005, across all of its transactions?",
+    "answer_type": "numeric",
+    "ground_truth": 161.68,
+    "tolerance": 0.03
+  },
+  {
+    "id": "A08",
+    "category": "analytics",
+    "question": "Compute the volatility (standard deviation of daily returns) of NVDA over the last 30 trading days.",
+    "answer_type": "open",
+    "rubric": "Answer should describe a volatility figure (as a percentage) that is reasonably close to the reference standard deviation of daily returns provided to the grader, and should show the reasoning used the calculator tool rather than an eyeballed guess.",
+    "reference": {"resolver": "volatility_pct", "symbol": "NVDA", "days": 30}
+  },
+  {
+    "id": "A09",
+    "category": "analytics",
+    "question": "If you had bought 100 shares of MSFT at the opening price 30 trading days ago, what would your unrealized profit or loss be today?",
+    "answer_type": "numeric",
+    "ground_truth": {"resolver": "hypothetical_pl", "symbol": "MSFT", "quantity": 100, "days": 30},
+    "tolerance": 0.12
+  },
+  {
+    "id": "A10",
+    "category": "analytics",
+    "question": "Across the entire transactions database (all accounts), how many transactions are labeled as fraudulent in total?",
+    "answer_type": "numeric",
+    "ground_truth": 64,
+    "tolerance": 0
+  },
+  {
+    "id": "A11",
+    "category": "analytics",
+    "question": "Using the calculator, what is 15% of account A-1002's total spend? (For example, for a hypothetical fee or tax estimate.)",
+    "answer_type": "numeric",
+    "ground_truth": 13809.20,
+    "tolerance": 0.02
+  },
+  {
+    "id": "A12",
+    "category": "analytics",
+    "question": "Which two spending categories have the lowest total spend for account A-1001?",
+    "answer_type": "set",
+    "ground_truth": ["subscription", "entertainment"]
+  },
+  {
+    "id": "A13",
+    "category": "analytics",
+    "question": "Account A-1003 holds 133.54 shares of AMZN at an average cost of $430.29/share, and 62.12 shares of TSLA at an average cost of $73.09/share. Using the calculator, what is the total cost-basis value of this portfolio (quantity times average cost, summed, no live price needed)?",
+    "answer_type": "numeric",
+    "ground_truth": 62001.28,
+    "tolerance": 0.01
+  },
+  {
+    "id": "A14",
+    "category": "analytics",
+    "question": "What percentage of account A-1006's total spend went to the 'cash_withdrawal' category?",
+    "answer_type": "numeric",
+    "ground_truth": 15.54,
+    "tolerance": 0.05
+  }
+]
