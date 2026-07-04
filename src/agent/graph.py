@@ -113,7 +113,9 @@ class FinancialAgent:
         for msg in messages:
             if isinstance(msg, AIMessage) and msg.tool_calls:
                 for tc in msg.tool_calls:
-                    tool_calls_by_id[tc["id"]] = ToolCall(name=tc["name"], args=tc["args"], result=None)
+                    tool_calls_by_id[tc["id"]] = ToolCall(
+                        name=tc["name"], args=tc["args"], result=None
+                    )
             if isinstance(msg, ToolMessage) and msg.tool_call_id in tool_calls_by_id:
                 tool_calls_by_id[msg.tool_call_id].result = msg.content
 

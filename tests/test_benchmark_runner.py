@@ -74,7 +74,11 @@ def test_grade_numeric_tolerance_abs():
 
 
 def test_grade_numeric_dynamic_resolver_is_called():
-    entry = {"id": "X", "ground_truth": {"resolver": "quote_price", "symbol": "AAPL"}, "tolerance": 0.05}
+    entry = {
+        "id": "X",
+        "ground_truth": {"resolver": "quote_price", "symbol": "AAPL"},
+        "tolerance": 0.05,
+    }
     with patch.dict("benchmark.runner._RESOLVERS", {"quote_price": lambda symbol, **_: 150.0}):
         out = grade_numeric(entry, "ANSWER: 150.5")
     assert out["expected"] == 150.0

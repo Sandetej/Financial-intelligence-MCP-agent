@@ -37,7 +37,9 @@ async def _interactive_session() -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Financial Intelligence MCP Agent")
     parser.add_argument(
-        "--benchmark", action="store_true", help="Run the 40-question benchmark suite and write a report."
+        "--benchmark",
+        action="store_true",
+        help="Run the 40-question benchmark suite and write a report.",
     )
     args = parser.parse_args()
 

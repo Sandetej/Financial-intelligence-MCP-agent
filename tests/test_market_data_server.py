@@ -27,7 +27,14 @@ def _history_df(rows):
 def test_get_quote_happy_path():
     rows = [
         {"date": "2026-06-01", "open": 100, "high": 102, "low": 99, "close": 100.0, "volume": 1000},
-        {"date": "2026-06-02", "open": 100, "high": 106, "low": 100, "close": 105.0, "volume": 2000},
+        {
+            "date": "2026-06-02",
+            "open": 100,
+            "high": 106,
+            "low": 100,
+            "close": 105.0,
+            "volume": 2000,
+        },
     ]
     fake_ticker = MagicMock()
     fake_ticker.history.return_value = _history_df(rows)

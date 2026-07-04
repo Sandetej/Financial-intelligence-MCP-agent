@@ -10,8 +10,8 @@ from __future__ import annotations
 import yfinance as yf
 from mcp.server.fastmcp import FastMCP
 
-from src.common.logging import get_logger
 from src.common.config import get_settings
+from src.common.logging import get_logger
 
 settings = get_settings()
 logger = get_logger(__name__, settings.log_level)

@@ -14,14 +14,16 @@ from __future__ import annotations
 import os
 
 import pytest
+from langchain_mcp_adapters.client import MultiServerMCPClient
 
 from src.agent.graph import FinancialAgent, _server_connections
 from src.common.config import REPO_ROOT
-from langchain_mcp_adapters.client import MultiServerMCPClient
 
 pytestmark = pytest.mark.asyncio
 
-_HAS_REAL_OPENAI_KEY = bool(os.getenv("OPENAI_API_KEY")) and not os.getenv("OPENAI_API_KEY", "").startswith("sk-...")
+_HAS_REAL_OPENAI_KEY = bool(os.getenv("OPENAI_API_KEY")) and not os.getenv(
+    "OPENAI_API_KEY", ""
+).startswith("sk-...")
 
 
 async def test_mcp_tools_load_from_all_three_servers():
@@ -30,7 +32,13 @@ async def test_mcp_tools_load_from_all_three_servers():
     tool_names = {t.name for t in tools}
 
     assert {"get_quote", "get_historical", "get_company_info"} <= tool_names
-    assert {"list_accounts", "get_account_summary", "search_transactions", "get_holdings", "flag_anomalies"} <= tool_names
+    assert {
+        "list_accounts",
+        "get_account_summary",
+        "search_transactions",
+        "get_holdings",
+        "flag_anomalies",
+    } <= tool_names
     assert "run_python" in tool_names
 
 

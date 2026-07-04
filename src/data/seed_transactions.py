@@ -30,15 +30,56 @@ SEED = 42
 DB_PATH = Path(__file__).resolve().parent / "transactions.db"
 
 ACCOUNTS = [
-    {"account_id": "A-1001", "owner_name": "Alice Chen", "account_type": "checking", "home_city": "New York"},
-    {"account_id": "A-1002", "owner_name": "Bilal Rahman", "account_type": "credit", "home_city": "San Francisco"},
-    {"account_id": "A-1003", "owner_name": "Carla Nunes", "account_type": "checking", "home_city": "Chicago"},
-    {"account_id": "A-1004", "owner_name": "Derek Osei", "account_type": "credit", "home_city": "Austin"},
-    {"account_id": "A-1005", "owner_name": "Elena Petrova", "account_type": "checking", "home_city": "Seattle"},
-    {"account_id": "A-1006", "owner_name": "Farhan Iqbal", "account_type": "credit", "home_city": "Boston"},
+    {
+        "account_id": "A-1001",
+        "owner_name": "Alice Chen",
+        "account_type": "checking",
+        "home_city": "New York",
+    },
+    {
+        "account_id": "A-1002",
+        "owner_name": "Bilal Rahman",
+        "account_type": "credit",
+        "home_city": "San Francisco",
+    },
+    {
+        "account_id": "A-1003",
+        "owner_name": "Carla Nunes",
+        "account_type": "checking",
+        "home_city": "Chicago",
+    },
+    {
+        "account_id": "A-1004",
+        "owner_name": "Derek Osei",
+        "account_type": "credit",
+        "home_city": "Austin",
+    },
+    {
+        "account_id": "A-1005",
+        "owner_name": "Elena Petrova",
+        "account_type": "checking",
+        "home_city": "Seattle",
+    },
+    {
+        "account_id": "A-1006",
+        "owner_name": "Farhan Iqbal",
+        "account_type": "credit",
+        "home_city": "Boston",
+    },
 ]
 
-CITIES = ["New York", "San Francisco", "Chicago", "Austin", "Seattle", "Boston", "Miami", "Denver", "London", "Tokyo"]
+CITIES = [
+    "New York",
+    "San Francisco",
+    "Chicago",
+    "Austin",
+    "Seattle",
+    "Boston",
+    "Miami",
+    "Denver",
+    "London",
+    "Tokyo",
+]
 
 CATEGORY_MERCHANTS = {
     "groceries": ["Wholefoods Market", "Trader Joe's", "Safeway", "Kroger"],
@@ -193,7 +234,9 @@ def _inject_impossible_travel(rng: random.Random, account_id: str, home_city: st
     return txns
 
 
-def _inject_rapid_repeated_charges(rng: random.Random, account_id: str, home_city: str) -> list[Txn]:
+def _inject_rapid_repeated_charges(
+    rng: random.Random, account_id: str, home_city: str
+) -> list[Txn]:
     category = "transportation"
     merchant = rng.choice(CATEGORY_MERCHANTS[category])
     lo, hi = CATEGORY_AMOUNT_RANGE[category]
@@ -254,18 +297,15 @@ def build_database(db_path: Path = DB_PATH) -> None:
     conn = sqlite3.connect(db_path)
     try:
         cur = conn.cursor()
-        cur.execute(
-            """
+        cur.execute("""
             CREATE TABLE accounts (
                 account_id TEXT PRIMARY KEY,
                 owner_name TEXT NOT NULL,
                 account_type TEXT NOT NULL,
                 home_city TEXT NOT NULL
             )
-            """
-        )
-        cur.execute(
-            """
+            """)
+        cur.execute("""
             CREATE TABLE transactions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 account_id TEXT NOT NULL REFERENCES accounts(account_id),
@@ -278,10 +318,8 @@ def build_database(db_path: Path = DB_PATH) -> None:
                 is_fraud INTEGER NOT NULL DEFAULT 0,
                 fraud_type TEXT
             )
-            """
-        )
-        cur.execute(
-            """
+            """)
+        cur.execute("""
             CREATE TABLE holdings (
                 account_id TEXT NOT NULL REFERENCES accounts(account_id),
                 symbol TEXT NOT NULL,
@@ -289,14 +327,16 @@ def build_database(db_path: Path = DB_PATH) -> None:
                 avg_cost REAL NOT NULL,
                 PRIMARY KEY (account_id, symbol)
             )
-            """
-        )
+            """)
         cur.execute("CREATE INDEX idx_transactions_account ON transactions(account_id)")
         cur.execute("CREATE INDEX idx_transactions_ts ON transactions(ts)")
 
         cur.executemany(
             "INSERT INTO accounts (account_id, owner_name, account_type, home_city) VALUES (?, ?, ?, ?)",
-            [(a["account_id"], a["owner_name"], a["account_type"], a["home_city"]) for a in ACCOUNTS],
+            [
+                (a["account_id"], a["owner_name"], a["account_type"], a["home_city"])
+                for a in ACCOUNTS
+            ],
         )
 
         txns = generate_transactions()

@@ -20,7 +20,6 @@ import asyncio
 import json
 import re
 import statistics
-import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -28,7 +27,7 @@ from typing import Any
 import yfinance as yf
 
 from src.agent.graph import FinancialAgent, _build_model
-from src.common.config import REPO_ROOT, get_settings
+from src.common.config import get_settings
 from src.common.logging import get_logger
 
 logger = get_logger(__name__)
@@ -103,7 +102,9 @@ def _resolve_historical_return_pct(symbol: str, days: int, **_: Any) -> float:
         raise ValueError(f"not enough history for {symbol}")
     cutoff = hist.index[-1] - timedelta(days=days)
     past_rows = hist[hist.index <= cutoff]
-    past_close = float(past_rows.iloc[-1]["Close"]) if len(past_rows) else float(hist.iloc[0]["Close"])
+    past_close = (
+        float(past_rows.iloc[-1]["Close"]) if len(past_rows) else float(hist.iloc[0]["Close"])
+    )
     recent_close = float(hist.iloc[-1]["Close"])
     return (recent_close - past_close) / past_close * 100
 
@@ -136,7 +137,11 @@ def _resolve_pct_vs_50day(symbol: str, **_: Any) -> dict:
     if not fifty_day_avg:
         raise ValueError(f"no fiftyDayAverage for {symbol}")
     pct = (price - fifty_day_avg) / fifty_day_avg * 100
-    return {"price": round(price, 2), "fifty_day_avg": round(fifty_day_avg, 2), "pct_vs_50day": round(pct, 2)}
+    return {
+        "price": round(price, 2),
+        "fifty_day_avg": round(fifty_day_avg, 2),
+        "pct_vs_50day": round(pct, 2),
+    }
 
 
 def _resolve_volatility_pct(symbol: str, days: int, **_: Any) -> float:
@@ -209,7 +214,13 @@ def grade_numeric(entry: dict, agent_answer: str) -> dict:
         expected = resolve_ground_truth(entry["ground_truth"])
     except Exception as e:
         logger.warning("Ground truth resolution failed for %s: %s", entry["id"], e)
-        return {"correct": False, "score": 0.0, "expected": None, "extracted": None, "grading_error": str(e)}
+        return {
+            "correct": False,
+            "score": 0.0,
+            "expected": None,
+            "extracted": None,
+            "grading_error": str(e),
+        }
 
     extracted = _extract_number(_answer_line(agent_answer))
     if extracted is None:
@@ -221,7 +232,12 @@ def grade_numeric(entry: dict, agent_answer: str) -> dict:
         tolerance = entry.get("tolerance", 0.05)
         ok = abs(extracted - expected) <= tolerance * max(abs(expected), 1e-9)
 
-    return {"correct": ok, "score": 1.0 if ok else 0.0, "expected": expected, "extracted": extracted}
+    return {
+        "correct": ok,
+        "score": 1.0 if ok else 0.0,
+        "expected": expected,
+        "extracted": extracted,
+    }
 
 
 def grade_set(entry: dict, agent_answer: str) -> dict:
@@ -229,7 +245,13 @@ def grade_set(entry: dict, agent_answer: str) -> dict:
         expected = resolve_ground_truth(entry["ground_truth"])
     except Exception as e:
         logger.warning("Ground truth resolution failed for %s: %s", entry["id"], e)
-        return {"correct": False, "score": 0.0, "expected": None, "found": [], "grading_error": str(e)}
+        return {
+            "correct": False,
+            "score": 0.0,
+            "expected": None,
+            "found": [],
+            "grading_error": str(e),
+        }
 
     expected_items = [expected] if isinstance(expected, str) else list(expected)
     haystack = agent_answer.lower()
@@ -243,7 +265,9 @@ async def grade_open(entry: dict, agent_answer: str, judge_model) -> dict:
     if "reference" in entry:
         try:
             reference_value = resolve_ground_truth(entry["reference"])
-            reference_block = f"Reference data (computed independently, for grounding): {reference_value}\n"
+            reference_block = (
+                f"Reference data (computed independently, for grounding): {reference_value}\n"
+            )
         except Exception as e:
             logger.warning("Reference resolution failed for %s: %s", entry["id"], e)
 
@@ -336,14 +360,20 @@ def _build_report(results: list[dict]) -> dict:
         cat_results = [r for r in results if r["category"] == cat]
         by_category[cat] = {
             "n": len(cat_results),
-            "accuracy": round(statistics.mean(r["score"] for r in cat_results), 3) if cat_results else 0.0,
-            "avg_latency_seconds": round(statistics.mean(r["latency_seconds"] for r in cat_results), 2)
-            if cat_results
-            else 0.0,
+            "accuracy": (
+                round(statistics.mean(r["score"] for r in cat_results), 3) if cat_results else 0.0
+            ),
+            "avg_latency_seconds": (
+                round(statistics.mean(r["latency_seconds"] for r in cat_results), 2)
+                if cat_results
+                else 0.0
+            ),
         }
 
     overall_accuracy = round(statistics.mean(r["score"] for r in results), 3) if results else 0.0
-    overall_latency = round(statistics.mean(r["latency_seconds"] for r in results), 2) if results else 0.0
+    overall_latency = (
+        round(statistics.mean(r["latency_seconds"] for r in results), 2) if results else 0.0
+    )
 
     return {
         "generated_at": datetime.utcnow().isoformat() + "Z",
@@ -386,9 +416,17 @@ def _render_markdown(report: dict) -> str:
         "|---|---|---|---|",
     ]
     for cat, stats in report["by_category"].items():
-        lines.append(f"| {cat} | {stats['n']} | {stats['accuracy']:.1%} | {stats['avg_latency_seconds']:.2f} |")
+        lines.append(
+            f"| {cat} | {stats['n']} | {stats['accuracy']:.1%} | {stats['avg_latency_seconds']:.2f} |"
+        )
 
-    lines += ["", "## Per-question results", "", "| ID | Category | Score | Correct | Latency (s) |", "|---|---|---|---|---|"]
+    lines += [
+        "",
+        "## Per-question results",
+        "",
+        "| ID | Category | Score | Correct | Latency (s) |",
+        "|---|---|---|---|---|",
+    ]
     for r in report["results"]:
         lines.append(
             f"| {r['id']} | {r['category']} | {r['score']:.2f} | {'✓' if r['correct'] else '✗'} | {r['latency_seconds']:.2f} |"

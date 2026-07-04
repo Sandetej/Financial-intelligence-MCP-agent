@@ -164,7 +164,9 @@ def _build_safe_globals() -> dict:
     # itself: the AST validator rejects the bare identifier `__import__`
     # anywhere in the submitted source, so it is only ever reachable by the
     # preloaded libraries' own internals, never by the model's code.
-    real_import = __import__ if not isinstance(__builtins__, dict) else __builtins__.get("__import__")
+    real_import = (
+        __import__ if not isinstance(__builtins__, dict) else __builtins__.get("__import__")
+    )
     safe_builtins["__import__"] = real_import
 
     safe_globals: dict = {"__builtins__": safe_builtins, "math": math, "statistics": statistics}
